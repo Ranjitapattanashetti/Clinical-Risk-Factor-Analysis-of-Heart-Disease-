@@ -1,0 +1,84 @@
+NOTE: Option OBS changed to 100.
+NOTE: DATA heart_disease
+
+NOTE: Processing inline DATALINES (45 lines)
+
+NOTE: Read 45 rows from DATALINES.
+NOTE: Wrote heart_disease (45 rows, 16 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC CONTENTS data=heart_disease
+
+NOTE: PROC CONTENTS completed: 45 observations, 16 variables
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+NOTE: PROC STDIZE data=heart_disease
+
+NOTE: PROC STDIZE: Wrote 45 rows to cleaned_data
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+NOTE: PROC FREQ
+WARNING: 50% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+NOTE: ODS plot written: freq_mosaic_sex_restecg.spec.json
+NOTE: PROC FREQ statement used.
+NOTE: DATA age_Group
+
+
+NOTE: Read 45 rows from cleaned_data.
+NOTE: Wrote age_Group (45 rows, 17 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA final
+
+
+NOTE: Read 45 rows from age_Group.
+NOTE: Wrote final (45 rows, 18 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+WARNING: 50% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+NOTE: ODS plot written: freq_mosaic_age_grp_target.spec.json
+NOTE: PROC FREQ statement used.
+NOTE: PROC LOGISTIC data=final
+
+NOTE: Using Python statsmodels.api.Logit version 0.14.6
+NOTE: ODS plot written: logistic_oddsratio.spec.json
+NOTE: ODS plot written: logistic_roc.spec.json
+NOTE: PROC LOGISTIC ODS Graphics generated.
+NOTE: PROC LOGISTIC completed. Results written to: ./ods_output/logistic_results.spec.json
+NOTE: DATA final2
+
+
+NOTE: Read 45 rows from final.
+NOTE: Wrote final2 (45 rows, 19 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC LOGISTIC data=final2
+
+NOTE: Using Python statsmodels.api.Logit version 0.14.6
+NOTE: ODS plot written: logistic_oddsratio.spec.json
+NOTE: ODS plot written: logistic_roc.spec.json
+NOTE: PROC LOGISTIC ODS Graphics generated.
+NOTE: PROC LOGISTIC completed. Results written to: ./ods_output/logistic_results.spec.json
+NOTE: PROC SORT data=final2
+
+NOTE: Read 45 rows from final2.
+NOTE: Wrote final2 (45 rows, 19 columns).
+NOTE: PROC SORT statement used.
+NOTE: PROC FREQ
+NOTE: ODS plot written: freq_mosaic_age_grp_target.spec.json
+NOTE: PROC FREQ statement used.
+NOTE: PROC SGPLOT data=final
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+NOTE: PROC FREQ
+NOTE: ODS plot written: freq_mosaic_age_grp_target.spec.json
+NOTE: PROC FREQ statement used.
+NOTE: PROC CORR data=final
+
+NOTE: ODS plot written: corr_heatmap.spec.json
+NOTE: PROC CORR ODS Graphics generated.

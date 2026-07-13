@@ -1,0 +1,16 @@
+{
+  "_captured_at": "2026-07-13T03:36:00Z",
+  "_captured_run_id": "r_b6ab1b0a8f5a4edc89244c1fe93a6c42",
+  "_note": "exit_code 1 is the SAS 'ran with warnings' convention (0=ok, 1=warnings, 2+=error); PROC FREQ chi-square emits the documented sparse-cell validity warning on this small sample. All datasets build and every PROC completes with correct output.",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: Wrote heart_disease (45 rows, 16 columns).",
+    "NOTE: PROC CONTENTS completed: 45 observations, 16 variables",
+    "NOTE: PROC STDIZE: Wrote 45 rows to cleaned_data",
+    "NOTE: Wrote final (45 rows, 18 columns).",
+    "NOTE: Wrote final2 (45 rows, 19 columns)."
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

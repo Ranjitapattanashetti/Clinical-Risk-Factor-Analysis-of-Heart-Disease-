@@ -1,0 +1,299 @@
+PROC CONTENTS
+-------------------------------------------------------------------------------
+
+Data Set Name: heart_disease
+Observations:  45
+Variables:     16
+
+Variables (in alphabetical order):
+
+  #  Variable  Type    Len  Format  Label
+---  --------  ----  -----  ------  -----
+  1  age        Num      8          
+  2  ca         Num      8          
+  3  chol       Num      8          
+  4  cp        Char     16          
+  5  dataset   Char     13          
+  6  exang     Char      5          
+  7  fbs       Char      5          
+  8  id         Num      8          
+  9  num        Num      8          
+ 10  oldpeak    Num      8          
+ 11  restecg   Char     16          
+ 12  sex       Char      6          
+ 13  slope     Char     11          
+ 14  thal      Char     17          
+ 15  thalch     Num      8          
+ 16  trestbps   Num      8          
+
+-------------------------------------------------------------------------------
+
+                                                  The MEANS Procedure
+
+ Variable        N   N Miss
+ --------------------------
+ id             45        0
+ age            45        0
+ trestbps       42        3
+ chol           44        1
+ thalch         43        2
+ oldpeak        42        3
+ ca             27       18
+ num            45        0
+ --------------------------
+
+                                                  The MEANS Procedure
+
+ Variable        N            Mean         Std Dev        Minimum         Maximum
+ --------------------------------------------------------------------------------
+ id             45     249.8888889     302.1861424      1.0000000     920.0000000
+ age            45      53.4888889       8.7089876     32.0000000      67.0000000
+ trestbps       45     133.1904762      15.4172838     92.0000000     172.0000000
+ chol           45     223.8181818      74.9752301      0.0000000     354.0000000
+ thalch         45     150.7674419      19.4595585     93.0000000     187.0000000
+ oldpeak        45       1.2285714       1.0754039      0.0000000       3.7000000
+ ca             45       0.4814815       0.6865715      0.0000000       3.0000000
+ num            45       0.8000000       1.1200649      0.0000000       4.0000000
+ --------------------------------------------------------------------------------
+
+                                                   The FREQ Procedure
+
+Table of sex by restecg
+
+sex    |  lv hypertrophy |          normal |st-t abnormality |            Total
+-------+-----------------+-----------------+-----------------+-----------------
+Female |               4 |               8 |               0 |               12
+       |            8.89 |           17.78 |            0.00 |            26.67
+       |           33.33 |           66.67 |            0.00 |           100.00
+       |           25.00 |           30.77 |            0.00 |            26.67
+-------+-----------------+-----------------+-----------------+-----------------
+Male   |              12 |              18 |               3 |               33
+       |           26.67 |           40.00 |            6.67 |            73.33
+       |           36.36 |           54.55 |            9.09 |           100.00
+       |           75.00 |           69.23 |          100.00 |            73.33
+-------+-----------------+-----------------+-----------------+-----------------
+Total  |              16 |              26 |               3 |               45
+
+Statistics for Table of sex by restecg
+
+Statistic                                DF  Value         Prob
+--------------------------------------------------------------
+Chi-Square                                2 1.3374       0.5124
+Likelihood Ratio Chi-Square               2 2.1011       0.3498
+
+Cramer's V                           0.1724
+Contingency Coefficient              0.1699
+
+                                                   The FREQ Procedure
+
+Table of age_grp by target
+
+age_grp |         0 |         1 |      Total
+--------+-----------+-----------+-----------
+High    |         2 |         7 |          9
+        |      4.44 |     15.56 |      20.00
+        |     22.22 |     77.78 |     100.00
+        |      8.00 |     35.00 |      20.00
+--------+-----------+-----------+-----------
+Low     |         3 |         2 |          5
+        |      6.67 |      4.44 |      11.11
+        |     60.00 |     40.00 |     100.00
+        |     12.00 |     10.00 |      11.11
+--------+-----------+-----------+-----------
+Middle  |        20 |        11 |         31
+        |     44.44 |     24.44 |      68.89
+        |     64.52 |     35.48 |     100.00
+        |     80.00 |     55.00 |      68.89
+--------+-----------+-----------+-----------
+Total   |        25 |        20 |         45
+
+Statistics for Table of age_grp by target
+
+Statistic                                DF  Value         Prob
+--------------------------------------------------------------
+Chi-Square                                2 5.0981       0.0782
+Likelihood Ratio Chi-Square               2 5.2375       0.0729
+
+Cramer's V                           0.3366
+Contingency Coefficient              0.3190
+
+                                     
+---------------------------  --------
+Number of Observations Read        45
+Number of Observations Used        45
+
+            Response Profile            
+   Probability modeled is target='1'    
+
+Ordered Value  target    Total Frequency
+-------------  --------  ---------------
+            1  0                      25
+            2  1                      20
+
+                                             
+---------------------------------------------
+Convergence criterion (GCONV=1E-8) satisfied.
+
+The LOGISTIC Procedure
+Response Variable: target
+
+Criterion     Value
+---------  --------
+AIC          46.073
+-2 Log L     34.073
+SC           56.913
+
+            Analysis of Maximum Likelihood Estimates            
+
+Parameter  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+---------  --------  --------------  ---------------  ----------
+Intercept   18.0106         10.0264           3.2268      0.0724
+age          0.1128          0.0677           2.7777      0.0956
+trestbps    -0.0942          0.0491           3.6779      0.0551
+chol        -0.0093          0.0070           1.7903      0.1809
+thalch      -0.0745          0.0340           4.8166      0.0282
+oldpeak      1.1588          0.5248           4.8751      0.0272
+
+                     Odds Ratio Estimates                     
+
+Effect    Point Estimate  95% Wald CL Lower  95% Wald CL Upper
+--------  --------------  -----------------  -----------------
+age                1.119              0.980              1.278
+trestbps           0.910              0.827              1.002
+chol               0.991              0.977              1.004
+thalch             0.928              0.868              0.992
+oldpeak            3.186              1.139              8.913
+
+                                     
+---------------------------  --------
+Number of Observations Read        45
+Number of Observations Used        45
+
+            Response Profile            
+   Probability modeled is target='0'    
+
+Ordered Value  target    Total Frequency
+-------------  --------  ---------------
+            1  0                      25
+            2  1                      20
+
+                                             
+---------------------------------------------
+Convergence criterion (GCONV=1E-8) satisfied.
+
+The LOGISTIC Procedure
+Response Variable: target
+
+Criterion     Value
+---------  --------
+AIC          53.410
+-2 Log L     43.410
+SC           62.444
+
+            Analysis of Maximum Likelihood Estimates            
+
+Parameter  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+---------  --------  --------------  ---------------  ----------
+Intercept   -0.1399          4.1195           0.0012      0.9729
+age         -0.1509          0.0562           7.2221      0.0072
+sex_num     -1.1865          0.9757           1.4789      0.2239
+trestbps     0.0521          0.0296           3.0997      0.0783
+chol         0.0110          0.0066           2.8020      0.0941
+
+                     Odds Ratio Estimates                     
+
+Effect    Point Estimate  95% Wald CL Lower  95% Wald CL Upper
+--------  --------------  -----------------  -----------------
+age                0.860              0.770              0.960
+sex_num            0.305              0.045              2.066
+trestbps           1.053              0.994              1.116
+chol               1.011              0.998              1.024
+
+                                                   The FREQ Procedure
+
+------------------------------------------------------ sex=Female ------------------------------------------------------
+
+Table of age_grp by target
+
+age_grp |         0 |         1 |      Total
+--------+-----------+-----------+-----------
+High    |         0 |         2 |          2
+        |      0.00 |     16.67 |      16.67
+        |      0.00 |    100.00 |     100.00
+        |      0.00 |    100.00 |      16.67
+--------+-----------+-----------+-----------
+Middle  |        10 |         0 |         10
+        |     83.33 |      0.00 |      83.33
+        |    100.00 |      0.00 |     100.00
+        |    100.00 |      0.00 |      83.33
+--------+-----------+-----------+-----------
+Total   |        10 |         2 |         12
+
+
+------------------------------------------------------- sex=Male -------------------------------------------------------
+
+Table of age_grp by target
+
+age_grp |         0 |         1 |      Total
+--------+-----------+-----------+-----------
+High    |         2 |         5 |          7
+        |      6.06 |     15.15 |      21.21
+        |     28.57 |     71.43 |     100.00
+        |     13.33 |     27.78 |      21.21
+--------+-----------+-----------+-----------
+Low     |         3 |         2 |          5
+        |      9.09 |      6.06 |      15.15
+        |     60.00 |     40.00 |     100.00
+        |     20.00 |     11.11 |      15.15
+--------+-----------+-----------+-----------
+Middle  |        10 |        11 |         21
+        |     30.30 |     33.33 |      63.64
+        |     47.62 |     52.38 |     100.00
+        |     66.67 |     61.11 |      63.64
+--------+-----------+-----------+-----------
+Total   |        15 |        18 |         33
+
+                                                   The FREQ Procedure
+
+Table of age_grp by target
+
+age_grp |         0 |         1 |      Total
+--------+-----------+-----------+-----------
+High    |         2 |         7 |          9
+        |      4.44 |     15.56 |      20.00
+        |     22.22 |     77.78 |     100.00
+        |      8.00 |     35.00 |      20.00
+--------+-----------+-----------+-----------
+Low     |         3 |         2 |          5
+        |      6.67 |      4.44 |      11.11
+        |     60.00 |     40.00 |     100.00
+        |     12.00 |     10.00 |      11.11
+--------+-----------+-----------+-----------
+Middle  |        20 |        11 |         31
+        |     44.44 |     24.44 |      68.89
+        |     64.52 |     35.48 |     100.00
+        |     80.00 |     55.00 |      68.89
+--------+-----------+-----------+-----------
+Total   |        25 |        20 |         45
+
+
+Cochran-Armitage Trend Test
+
+Chi-Square                           4.6231
+Pr > ChiSq                           0.0315
+
+                    The CORR Procedure
+                    3 Variables:    age   chol   trestbps
+                    Simple Statistics
+Variable         N      Mean   Std Dev       Sum   Minimum   Maximum
+--------  --------  --------  --------  --------  --------  --------
+age             45   53.48889   8.70899   2407.00000  32.00000   67.00000
+chol            45  223.81818  74.97523  10071.81818   0.00000  354.00000
+trestbps        45  133.19048  15.41728   5993.57143  92.00000  172.00000
+target          45    0.44444   0.50252     20.00000   0.00000    1.00000
+   Pearson Correlation Coefficients, N = 45
+          Prob > |r| under H0: Rho=0
+                 age      chol  trestbps
+--------  --------  --------  --------
+target     0.34390  -0.26986  -0.21247
+            0.0207    0.0730    0.1611
