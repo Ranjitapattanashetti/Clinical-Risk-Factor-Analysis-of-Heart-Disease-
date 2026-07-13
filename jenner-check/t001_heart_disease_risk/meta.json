@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_heart_disease_risk",
+  "source_file": "Clinical Risk Factor Analysis of Heart Disease.sas",
+  "source_blob_sha": "6b92df712ba7906281a5fb2f8e68c461e65360a1",
+  "source_commit": "6789107bc95e5c35dad73b3ec1e73f869ffc5bc6",
+  "notes": "Full heart-disease risk-factor pipeline (PROC CONTENTS/MEANS/STDIZE mean-imputation, FREQ chi-square cross-tabs, LOGISTIC univariate + multivariable, stratified FREQ by sex, SGPLOT vbox, Cochran-Armitage trend, CORR). Only adaptation: the leading PROC IMPORT (which pointed at a hardcoded absolute path, /home/u64396252/.../heart_disease_uci.csv) is replaced by an inline DATA step reading a 45-row sample drawn from the repo's own heart_disease_uci_Data.csv; blank cells are preserved as missing so the STDIZE mean-imputation and MEANS n/nmiss steps are genuinely exercised. All downstream analysis code is verbatim from the author."
+}
